@@ -16,7 +16,7 @@ body{
  background:#0b1020;
  color:#fff;
  font-family:Arial,sans-serif;
- padding-bottom:90px;
+ padding-bottom:30px;
 }
 
 header{
@@ -97,6 +97,12 @@ button{
  margin-top:12px;
 }
 
+.section-title{
+ font-size:17px;
+ font-weight:bold;
+ margin:22px 0 13px;
+}
+
 .grid{
  display:grid;
  grid-template-columns:1fr 1fr;
@@ -111,6 +117,7 @@ button{
  min-height:125px;
  text-decoration:none;
  color:white;
+ display:block;
 }
 
 .menu-card:active{
@@ -138,7 +145,8 @@ footer{
  text-align:center;
  color:#72809a;
  font-size:11px;
- padding:20px;
+ padding:25px 10px;
+ line-height:1.8;
 }
 
 </style>
@@ -179,6 +187,9 @@ footer{
 
  </div>
 
+ <div class="section-title">
+  Əsas bölmələr
+ </div>
 
  <div class="grid">
 
@@ -224,14 +235,45 @@ footer{
 
  </div>
 
+ <div class="section-title">
+  Digər bölmələr
+ </div>
+
+ <div class="grid">
+
+  <a href="settings.html" class="menu-card">
+   <div class="menu-icon">⚙️</div>
+   <div class="menu-title">Ayarlar</div>
+   <div class="menu-description">
+    Dil və bildiriş seçimləri
+   </div>
+  </a>
+
+  <a href="rules.html" class="menu-card">
+   <div class="menu-icon">📜</div>
+   <div class="menu-title">İstifadə qaydaları</div>
+   <div class="menu-description">
+    Platformanın qaydaları
+   </div>
+  </a>
+
+  <a href="privacy.html" class="menu-card">
+   <div class="menu-icon">🔒</div>
+   <div class="menu-title">Məxfilik siyasəti</div>
+   <div class="menu-description">
+    Məlumatların qorunması
+   </div>
+  </a>
+
+ </div>
+
  <footer>
   © 2026 ŞANSROTASI
-  <br><br>
+  <br>
   Şansın yeni rotası
  </footer>
 
 </main>
-
 
 <script>
 
