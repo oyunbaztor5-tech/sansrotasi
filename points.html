@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ŞANSROTASI - Xallarım</title>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #08111f;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      padding: 22px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: auto;
+    }
+
+    .top {
+      text-align: center;
+      margin: 15px 0 28px;
+    }
+
+    .logo {
+      color: #e7bd63;
+      font-size: 25px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .subtitle {
+      color: #9ba8bb;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    .balance-card {
+      background: linear-gradient(135deg, #172943, #102035);
+      border: 1px solid #b58b43;
+      border-radius: 18px;
+      padding: 28px 20px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .balance-label {
+      color: #c4cbd5;
+      font-size: 14px;
+    }
+
+    .balance {
+      color: #f2c66d;
+      font-size: 42px;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+
+    .unit {
+      color: #d9b66d;
+      font-size: 14px;
+    }
+
+    .section-title {
+      color: #e7bd63;
+      font-size: 17px;
+      margin: 25px 0 14px;
+    }
+
+    .info-card {
+      background: #111f32;
+      border: 1px solid #26364b;
+      border-radius: 14px;
+      padding: 17px;
+      margin-bottom: 12px;
+    }
+
+    .info-card h3 {
+      font-size: 15px;
+      margin-bottom: 7px;
+    }
+
+    .info-card p {
+      color: #9ba8bb;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .status {
+      color: #e7bd63;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .button {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: #d9ad58;
+      color: #101827;
+      padding: 15px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 25px;
+    }
+
+    .note {
+      color: #78869a;
+      font-size: 11px;
+      text-align: center;
+      margin-top: 18px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="top">
+      <div class="logo">ŞANSROTASI</div>
+      <div class="subtitle">Xal hesabın</div>
+    </div>
+
+    <div class="balance-card">
+      <div class="balance-label">Ümumi xal balansın</div>
+      <div class="balance" id="balance">0</div>
+      <div class="unit">ŞANS xalı</div>
+    </div>
+
+    <h2 class="section-title">Xal məlumatları</h2>
+
+    <div class="info-card">
+      <h3>🎁 Gündəlik bonus</h3>
+      <p>Hər gün ana səhifədə gündəlik bonusunu götürərək xal qazana bilərsən.</p>
+      <div class="status">Gündəlik bonus: +10 xal</div>
+    </div>
+
+    <div class="info-card">
+      <h3>👥 Dostlarını dəvət et</h3>
+      <p>Dəvət sistemi aktivləşdirildikdə dostların vasitəsilə əlavə xal qazana biləcəksən.</p>
+      <div class="status">Dəvət mükafatları: Hələ aktiv deyil</div>
+    </div>
+
+    <div class="info-card">
+      <h3>🎯 Şans oyunları</h3>
+      <p>İştirak və mükafat sistemi növbəti mərhələdə əlavə ediləcək.</p>
+      <div class="status">Oyun sistemi: Hazırlanır</div>
+    </div>
+
+    <a class="button" href="index.html">Ana səhifəyə qayıt</a>
+
+    <div class="note">
+      Qeyd: Hazırkı xal balansı bu cihazın brauzerində saxlanılır.
+      Server üzərindən təsdiqlənən balans sistemi hələ qurulmayıb.
+    </div>
+
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+
+    function updateBalance() {
+      const balance = Number(localStorage.getItem("sr_balance") || 0);
+      document.getElementById("balance").textContent =
+        balance.toLocaleString("az-AZ");
+    }
+
+    updateBalance();
+  </script>
+</body>
+</html>
