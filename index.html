@@ -1,194 +1,321 @@
+
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="az">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
 <title>ŞANSROTASI</title>
+
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:#fff;font-family:Arial,sans-serif;padding-bottom:85px}
-header{padding:24px 20px;background:#111a30;border-bottom:1px solid #293650}
-.logo{font-size:25px;font-weight:900;color:#f5c451;letter-spacing:1px}
-.sub{color:#9eacc4;font-size:12px;margin-top:5px}
-main{padding:18px;max-width:600px;margin:auto}
-.card{background:#151f35;border:1px solid #293650;border-radius:17px;padding:19px;margin-bottom:15px}
-.welcome{font-size:21px;font-weight:bold}
-.muted{color:#9eacc4;font-size:13px}
-.balance{font-size:34px;color:#f5c451;font-weight:bold;margin:12px 0}
-button{border:0;border-radius:11px;padding:13px 16px;font-weight:bold;cursor:pointer}
-.primary{background:#f5c451;color:#171717;width:100%}
-.secondary{background:#263653;color:white}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.item{background:#151f35;border:1px solid #293650;border-radius:15px;padding:16px;min-height:110px}
-.item strong{display:block;margin:10px 0 5px}
-.icon{font-size:25px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#111a30;border-top:1px solid #293650;display:flex;justify-content:space-around;padding:12px 3px;z-index:5}
-nav button{background:none;color:#b7c2d6;font-size:11px;padding:5px}
-nav button.active{color:#f5c451}
-section{display:none}
-section.active{display:block}
-input{width:100%;padding:13px;border-radius:10px;border:1px solid #34435d;background:#0b1020;color:white;margin:12px 0}
-.notice{font-size:12px;color:#aebbd0;line-height:1.6}
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:#0b1020;
+ color:#fff;
+ font-family:Arial,sans-serif;
+ padding-bottom:90px;
+}
+
+header{
+ background:#111a30;
+ padding:22px 18px;
+ border-bottom:1px solid #293650;
+}
+
+.logo{
+ color:#f5c451;
+ font-size:25px;
+ font-weight:900;
+ letter-spacing:1px;
+}
+
+.subtitle{
+ color:#9eacc4;
+ font-size:12px;
+ margin-top:5px;
+}
+
+main{
+ max-width:600px;
+ margin:auto;
+ padding:18px;
+}
+
+.welcome{
+ font-size:23px;
+ font-weight:bold;
+ margin-bottom:8px;
+}
+
+.muted{
+ color:#9eacc4;
+ font-size:13px;
+ line-height:1.5;
+}
+
+.card{
+ background:#151f35;
+ border:1px solid #293650;
+ border-radius:17px;
+ padding:20px;
+ margin-bottom:17px;
+}
+
+.balance-title{
+ color:#9eacc4;
+ font-size:13px;
+ margin-top:22px;
+}
+
+.balance{
+ color:#f5c451;
+ font-size:36px;
+ font-weight:bold;
+ margin:8px 0 17px;
+}
+
+button{
+ cursor:pointer;
+ border:0;
+ border-radius:12px;
+ padding:14px;
+ font-weight:bold;
+}
+
+.primary{
+ background:#f5c451;
+ color:#171717;
+ width:100%;
+}
+
+.message{
+ font-size:12px;
+ color:#b9c5d9;
+ margin-top:12px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+
+.menu-card{
+ background:#151f35;
+ border:1px solid #293650;
+ border-radius:15px;
+ padding:17px;
+ min-height:125px;
+ text-decoration:none;
+ color:white;
+}
+
+.menu-card:active{
+ background:#24334e;
+}
+
+.menu-icon{
+ font-size:28px;
+ margin-bottom:12px;
+}
+
+.menu-title{
+ font-size:15px;
+ font-weight:bold;
+ margin-bottom:6px;
+}
+
+.menu-description{
+ color:#9eacc4;
+ font-size:12px;
+ line-height:1.4;
+}
+
+footer{
+ text-align:center;
+ color:#72809a;
+ font-size:11px;
+ padding:20px;
+}
+
 </style>
 </head>
+
 <body>
 
 <header>
  <div class="logo">✦ ŞANSROTASI</div>
- <div class="sub">Şansın yeni rotası</div>
+ <div class="subtitle">Şansın yeni rotası</div>
 </header>
 
 <main>
-<section id="home" class="active">
+
  <div class="card">
-  <div class="welcome">Hoş geldin! 👋</div>
-  <p class="muted">ŞansRotası dünyasına hoş geldin.</p>
-  <div class="muted">Toplam puanın</div>
-  <div class="balance"><span id="balance">0</span> Puan</div>
-  <button class="primary" onclick="daily()">Günlük puanını al</button>
-  <p class="notice" id="dailyMsg"></p>
+
+  <div class="welcome" id="welcome">
+   Xoş gəlmisən! 👋
+  </div>
+
+  <p class="muted">
+   ŞANSROTASI dünyasına xoş gəlmisən.
+  </p>
+
+  <div class="balance-title">
+   Sənin xal balansın
+  </div>
+
+  <div class="balance">
+   <span id="balance">0</span> ⭐
+  </div>
+
+  <button class="primary" onclick="dailyBonus()">
+   🎁 Gündəlik 10 xalını al
+  </button>
+
+  <div class="message" id="dailyMessage"></div>
+
  </div>
+
 
  <div class="grid">
-  <div class="item" onclick="show('draw')">
-   <div class="icon">🎯</div>
-   <strong>Şans Çekilişi</strong>
-   <span class="muted">Çekilişleri incele</span>
-  </div>
-  <div class="item" onclick="show('invite')">
-   <div class="icon">🎁</div>
-   <strong>Davet Et</strong>
-   <span class="muted">Arkadaşlarını çağır</span>
-  </div>
-  <div class="item" onclick="show('profile')">
-   <div class="icon">👤</div>
-   <strong>Profilim</strong>
-   <span class="muted">Hesap bilgilerin</span>
-  </div>
-  <div class="item" onclick="show('points')">
-   <div class="icon">⭐</div>
-   <strong>Puanlarım</strong>
-   <span class="muted">Puan geçmişin</span>
-  </div>
- </div>
-</section>
 
-<section id="profile">
- <div class="card">
-  <h2>👤 Profilim</h2>
-  <p class="muted">Kullanıcı bilgilerim</p>
-  <div class="balance" id="profileName">Misafir</div>
-  <p class="muted">Puan bakiyesi: <b id="profileBalance">0</b></p>
-  <p class="notice">Bu sürümde profil bilgileri demo amaçlıdır.</p>
- </div>
-</section>
+  <a href="profile.html" class="menu-card">
+   <div class="menu-icon">👤</div>
+   <div class="menu-title">Profilim</div>
+   <div class="menu-description">
+    Hesab məlumatların
+   </div>
+  </a>
 
-<section id="points">
- <div class="card">
-  <h2>⭐ Puanlarım</h2>
-  <div class="balance"><span id="pointsBalance">0</span> Puan</div>
-  <p class="muted">Puanların bu demo sürümünde cihazında saklanır.</p>
- </div>
-</section>
+  <a href="points.html" class="menu-card">
+   <div class="menu-icon">⭐</div>
+   <div class="menu-title">Xallarım</div>
+   <div class="menu-description">
+    Xal balansın və tarixçən
+   </div>
+  </a>
 
-<section id="invite">
- <div class="card">
-  <h2>🎁 Arkadaşını Davet Et</h2>
-  <p class="muted">Davet bağlantını arkadaşlarınla paylaş.</p>
-  <input id="inviteLink" readonly>
-  <button class="primary" onclick="copyInvite()">Bağlantıyı Kopyala</button>
-  <p class="notice" id="inviteMsg">Davet ödülleri henüz aktif değildir.</p>
- </div>
-</section>
+  <a href="invite.html" class="menu-card">
+   <div class="menu-icon">🎁</div>
+   <div class="menu-title">Dostunu dəvət et</div>
+   <div class="menu-description">
+    Dəvət bağlantın
+   </div>
+  </a>
 
-<section id="draw">
- <div class="card">
-  <h2>🎯 Şans Çekilişi</h2>
-  <p class="muted">Çekiliş duyuruları ve sonuçları burada gösterilecek.</p>
-  <div class="item">
-   <div class="icon">🏆</div>
-   <strong>Yakında Başlıyor</strong>
-   <p class="muted">Resmî çekiliş sistemi henüz aktif değildir.</p>
-  </div>
-  <p class="notice">Bu demo sürümünde gerçek para yatırma, ücretli katılım veya ödül dağıtımı yapılmaz.</p>
- </div>
-</section>
+  <a href="draw.html" class="menu-card">
+   <div class="menu-icon">🎯</div>
+   <div class="menu-title">Şans çəkilişi</div>
+   <div class="menu-description">
+    Çəkiliş məlumatları
+   </div>
+  </a>
 
-<section id="help">
- <div class="card">
-  <h2>ℹ️ Yardım</h2>
-  <p>ŞANSROTASI uygulamasına hoş geldin.</p>
-  <p class="muted">Destek ve duyurular yakında burada olacak.</p>
+  <a href="help.html" class="menu-card">
+   <div class="menu-icon">ℹ️</div>
+   <div class="menu-title">Yardım</div>
+   <div class="menu-description">
+    Dəstək və məlumat
+   </div>
+  </a>
+
  </div>
-</section>
+
+ <footer>
+  © 2026 ŞANSROTASI
+  <br><br>
+  Şansın yeni rotası
+ </footer>
+
 </main>
 
-<nav>
- <button class="active" onclick="show('home',this)">🏠<br>Ana Sayfa</button>
- <button onclick="show('draw',this)">🎯<br>Çekiliş</button>
- <button onclick="show('points',this)">⭐<br>Puanlar</button>
- <button onclick="show('invite',this)">🎁<br>Davet</button>
- <button onclick="show('profile',this)">👤<br>Profil</button>
-</nav>
 
 <script>
-const tg=window.Telegram?.WebApp;
-if(tg){tg.ready();tg.expand();}
 
-let balance=Number(localStorage.getItem("sr_balance")||0);
-let lastDaily=localStorage.getItem("sr_daily")||"";
+const tg = window.Telegram?.WebApp;
 
-function update(){
- document.getElementById("balance").textContent=balance;
- document.getElementById("profileBalance").textContent=balance;
- document.getElementById("pointsBalance").textContent=balance;
- localStorage.setItem("sr_balance",balance);
+if(tg){
+ tg.ready();
+ tg.expand();
 }
 
-function daily(){
- const today=new Date().toLocaleDateString("tr-TR");
- const msg=document.getElementById("dailyMsg");
- if(lastDaily===today){
-  msg.textContent="Bugünkü günlük puanını zaten aldın.";
+const user = tg?.initDataUnsafe?.user || null;
+
+let balance = Number(
+ localStorage.getItem("sr_balance") || 0
+);
+
+let lastDaily = localStorage.getItem("sr_daily") || "";
+
+function updateBalance(){
+
+ document.getElementById("balance").textContent = balance;
+
+ localStorage.setItem(
+  "sr_balance",
+  balance
+ );
+
+}
+
+function dailyBonus(){
+
+ const today = new Date().toLocaleDateString("tr-TR");
+
+ const message = document.getElementById("dailyMessage");
+
+ if(lastDaily === today){
+
+  message.textContent =
+   "Bugünkü bonusunu artıq almısan.";
+
   return;
+
  }
- balance+=10;
- lastDaily=today;
- localStorage.setItem("sr_daily",today);
- update();
- msg.textContent="Tebrikler! 10 puan kazandın.";
+
+ balance += 10;
+
+ lastDaily = today;
+
+ localStorage.setItem(
+  "sr_daily",
+  today
+ );
+
+ updateBalance();
+
+ message.textContent =
+  "Təbriklər! 10 xal qazandın. 🎉";
+
 }
 
-function show(id,btn){
- document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- if(btn)btn.classList.add("active");
- const name=tg?.initDataUnsafe?.user?.first_name||"Misafir";
- document.getElementById("profileName").textContent=name;
- update();
-}
+function welcomeUser(){
 
-function copyInvite(){
- const input=document.getElementById("inviteLink");
- if(navigator.clipboard){
-  navigator.clipboard.writeText(input.value).then(()=>{
-   document.getElementById("inviteMsg").textContent="Bağlantı kopyalandı.";
-  });
+ const welcome = document.getElementById("welcome");
+
+ if(user){
+
+  welcome.textContent =
+   "Xoş gəlmisən, " +
+   (user.first_name || "İstifadəçi") +
+   "! 👋";
+
  }else{
-  input.select();
-  document.execCommand("copy");
-  document.getElementById("inviteMsg").textContent="Bağlantı kopyalandı.";
+
+  welcome.textContent =
+   "Xoş gəlmisən! 👋";
+
  }
+
 }
 
-const botUsername="SansRotasi_OfficialBot";
-const telegramUser=tg?.initDataUnsafe?.user;
-document.getElementById("inviteLink").value=
- "https://t.me/"+botUsername+"?start="+(telegramUser?.id||"demo");
+welcomeUser();
+updateBalance();
 
-update();
 </script>
+
 </body>
 </html>
