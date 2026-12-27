@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ŞANSROTASI - Admin Panel</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #08111f;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+    }
+
+    .header {
+      text-align: center;
+      margin: 15px 0 25px;
+    }
+
+    .logo {
+      color: #e7bd63;
+      font-size: 25px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .subtitle {
+      color: #9ba8bb;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .login-card,
+    .panel-card {
+      background: #111f32;
+      border: 1px solid #26364b;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      color: #e7bd63;
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #34465e;
+      border-radius: 10px;
+      background: #08111f;
+      color: white;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    button,
+    .menu-link {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #d9ad58;
+      color: #101827;
+      font-size: 14px;
+      font-weight: bold;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .menu-link {
+      background: #1a2b42;
+      color: #e7bd63;
+      border: 1px solid #34465e;
+    }
+
+    .message {
+      color: #f2c66d;
+      font-size: 13px;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .warning {
+      color: #f0a6a6;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-top: 15px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .stat {
+      display: flex;
+      justify-content: space-between;
+      color: #c4cbd5;
+      font-size: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid #26364b;
+    }
+
+    .stat strong {
+      color: #e7bd63;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="header">
+      <div class="logo">ŞANSROTASI</div>
+      <div class="subtitle">İdarəetmə paneli</div>
+    </div>
+
+    <div id="loginSection" class="login-card">
+      <h2>🔐 Admin giriş</h2>
+
+      <input
+        type="password"
+        id="password"
+        placeholder="Admin şifrəsini daxil et"
+      >
+
+      <button onclick="login()">Daxil ol</button>
+
+      <div class="message" id="loginMessage"></div>
+
+      <p class="warning">
+        Diqqət: Bu yalnız görünüş və sınaq məqsədli
+        giriş nümunəsidir. Real təhlükəsiz admin
+        autentifikasiyası deyil.
+      </p>
+    </div>
+
+    <div id="adminPanel" class="hidden">
+
+      <div class="panel-card">
+        <h2>📊 İdarəetmə</h2>
+
+        <div class="stat">
+          <span>Panel vəziyyəti</span>
+          <strong>Demo</strong>
+        </div>
+
+        <div class="stat">
+          <span>İstifadəçilər</span>
+          <strong>Server tələb olunur</strong>
+        </div>
+
+        <div class="stat">
+          <span>Ümumi xallar</span>
+          <strong>Server tələb olunur</strong>
+        </div>
+
+        <div class="stat">
+          <span>Çəkilişlər</span>
+          <strong>Server tələb olunur</strong>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2>👥 İstifadəçilər</h2>
+        <p style="color:#9ba8bb;font-size:13px;">
+          İstifadəçi siyahısı və hesab idarəetməsi
+          növbəti mərhələdə serverə qoşulacaq.
+        </p>
+        <a class="menu-link" href="profile.html">
+          Profil səhifəsi
+        </a>
+      </div>
+
+      <div class="panel-card">
+        <h2>⭐ Xal idarəetməsi</h2>
+        <p style="color:#9ba8bb;font-size:13px;">
+          Xal əlavə etmək və çıxmaq funksiyaları
+          hələ aktiv deyil.
+        </p>
+        <a class="menu-link" href="points.html">
+          Xal səhifəsini aç
+        </a>
+      </div>
+
+      <div class="panel-card">
+        <h2>🎁 Dəvət sistemi</h2>
+        <p style="color:#9ba8bb;font-size:13px;">
+          Dəvət statistikası server inteqrasiyasından
+          sonra göstəriləcək.
+        </p>
+        <a class="menu-link" href="invite.html">
+          Dəvət səhifəsini aç
+        </a>
+      </div>
+
+      <div class="panel-card">
+        <h2>🎯 Çəkiliş idarəetməsi</h2>
+        <p style="color:#9ba8bb;font-size:13px;">
+          Çəkiliş yaratmaq və qalibləri müəyyən etmək
+          funksiyaları hələ aktiv deyil.
+        </p>
+        <a class="menu-link" href="draw.html">
+          Çəkiliş səhifəsini aç
+        </a>
+      </div>
+
+      <button onclick="logout()">Çıxış et</button>
+
+    </div>
+
+  </div>
+
+  <script>
+    /*
+      DEMO GİRİŞ:
+      Bu şifrə yalnız ilkin dizaynı yoxlamaq üçündür.
+      Real admin sistemi üçün server autentifikasiyası
+      qurulmalıdır.
+    */
+
+    const DEMO_PASSWORD = "SR2026";
+
+    function login() {
+      const enteredPassword =
+        document.getElementById("password").value;
+
+      if (enteredPassword === DEMO_PASSWORD) {
+        sessionStorage.setItem("sr_admin_demo", "yes");
+        showPanel();
+      } else {
+        document.getElementById("loginMessage").textContent =
+          "Şifrə yanlışdır!";
+      }
+    }
+
+    function showPanel() {
+      document.getElementById("loginSection")
+        .classList.add("hidden");
+
+      document.getElementById("adminPanel")
+        .classList.remove("hidden");
+    }
+
+    function logout() {
+      sessionStorage.removeItem("sr_admin_demo");
+      location.reload();
+    }
+
+    if (sessionStorage.getItem("sr_admin_demo") === "yes") {
+      showPanel();
+    }
+  </script>
+
+</body>
+</html>
