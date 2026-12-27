@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ŞANSROTASI - Məxfilik siyasəti</title>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #08111f;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      padding: 22px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: auto;
+    }
+
+    .top {
+      text-align: center;
+      margin: 15px 0 28px;
+    }
+
+    .logo {
+      color: #e7bd63;
+      font-size: 25px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .subtitle {
+      color: #9ba8bb;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #172943, #102035);
+      border: 1px solid #b58b43;
+      border-radius: 18px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .hero-icon {
+      font-size: 45px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      color: #f2c66d;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .description {
+      color: #c1cad7;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .section-title {
+      color: #e7bd63;
+      font-size: 17px;
+      margin: 25px 0 13px;
+    }
+
+    .policy-card {
+      background: #111f32;
+      border: 1px solid #26364b;
+      border-radius: 13px;
+      padding: 17px;
+      margin-bottom: 12px;
+    }
+
+    .policy-card h3 {
+      color: #fff;
+      font-size: 15px;
+      margin-bottom: 9px;
+    }
+
+    .policy-card p {
+      color: #aeb9c9;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .button {
+      display: block;
+      width: 100%;
+      background: #d9ad58;
+      color: #101827;
+      padding: 15px;
+      border-radius: 12px;
+      text-align: center;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    .note {
+      color: #8290a3;
+      font-size: 11px;
+      line-height: 1.6;
+      text-align: center;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="top">
+      <div class="logo">ŞANSROTASI</div>
+      <div class="subtitle">Məxfilik siyasəti</div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-icon">🔒</div>
+      <h2>Məlumatların qorunması</h2>
+      <p class="description">
+        Məxfiliyinə hörmət edirik. Bu sənəd
+        platformanın istifadəçi məlumatları ilə
+        bağlı yanaşmasını izah edir.
+      </p>
+    </div>
+
+    <h3 class="section-title">1. Toplana bilən məlumatlar</h3>
+
+    <div class="policy-card">
+      <h3>İstifadəçi məlumatları</h3>
+      <p>
+        Telegram Mini App vasitəsilə istifadəçinin
+        Telegram ID-si, istifadəçi adı, adı və
+        profil şəkli kimi məlumatlar əldə edilə bilər.
+        Bu məlumatların istifadəsi yalnız zəruri
+        funksiyalarla məhdudlaşdırılmalıdır.
+      </p>
+    </div>
+
+    <h3 class="section-title">2. Məlumatlardan istifadə</h3>
+
+    <div class="policy-card">
+      <h3>Platforma xidmətləri</h3>
+      <p>
+        Məlumatlar hesabın tanınması, xal balansının
+        idarə edilməsi, dəvət sisteminin işləməsi,
+        təhlükəsizlik və istifadəçi dəstəyi üçün
+        istifadə edilə bilər.
+      </p>
+    </div>
+
+    <h3 class="section-title">3. Məlumatların saxlanılması</h3>
+
+    <div class="policy-card">
+      <h3>Saxlanma üsulu</h3>
+      <p>
+        Hazırkı sınaq versiyasında bəzi parametrlər
+        istifadəçinin cihazındakı localStorage
+        yaddaşında saxlanılır. Gələcək server sistemi
+        üçün məlumatların saxlanma müddəti və
+        təhlükəsizlik qaydaları ayrıca müəyyən edilməlidir.
+      </p>
+    </div>
+
+    <h3 class="section-title">4. Məlumatların paylaşılması</h3>
+
+    <div class="policy-card">
+      <h3>Üçüncü tərəflər</h3>
+      <p>
+        İstifadəçi məlumatları yalnız qanuni əsas,
+        zəruri xidmət təminatı və ya istifadəçinin
+        razılığı olduqda müvafiq tərəflərlə paylaşıla bilər.
+        Məlumatların satılması nəzərdə tutulmur.
+      </p>
+    </div>
+
+    <h3 class="section-title">5. Təhlükəsizlik</h3>
+
+    <div class="policy-card">
+      <h3>Məlumatların qorunması</h3>
+      <p>
+        Platformanın real istifadəyə verilməsindən
+        əvvəl məlumatların qorunması üçün server
+        təhlükəsizliyi, giriş nəzarəti və ehtiyat
+        nüsxələmə tədbirləri tətbiq edilməlidir.
+      </p>
+    </div>
+
+    <h3 class="section-title">6. İstifadəçi hüquqları</h3>
+
+    <div class="policy-card">
+      <h3>Məlumatlara nəzarət</h3>
+      <p>
+        İstifadəçilər tətbiq olunan qanunvericiliyə
+        uyğun olaraq məlumatlarına çıxış, düzəliş,
+        silinmə və emalın məhdudlaşdırılması ilə
+        bağlı müraciət edə bilərlər.
+      </p>
+    </div>
+
+    <h3 class="section-title">7. Siyasət dəyişiklikləri</h3>
+
+    <div class="policy-card">
+      <h3>Yenilənmələr</h3>
+      <p>
+        Məxfilik siyasəti yeniləndikdə yeni versiya
+        bu səhifədə yayımlanacaq.
+      </p>
+    </div>
+
+    <h3 class="section-title">8. Əlaqə</h3>
+
+    <div class="policy-card">
+      <h3>Məxfilik sualları</h3>
+      <p>
+        Məlumatların emalı ilə bağlı sualların
+        olduqda dəstək komandası ilə əlaqə saxla.
+      </p>
+    </div>
+
+    <a class="button" href="help.html">
+      Dəstək səhifəsinə keç
+    </a>
+
+    <a class="button" href="index.html">
+      Ana səhifəyə qayıt
+    </a>
+
+    <div class="note">
+      Bu mətn ilkin layihədir və real məlumat
+      emalı prosesləri, serverlər və hüquqi tələblər
+      yoxlanılmadan yekun məxfilik siyasəti sayıla bilməz.
+    </div>
+
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+  </script>
+</body>
+</html>
