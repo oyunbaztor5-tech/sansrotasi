@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ŞANSROTASI - Parametrlər</title>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #08111f;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      padding: 22px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: auto;
+    }
+
+    .top {
+      text-align: center;
+      margin: 15px 0 28px;
+    }
+
+    .logo {
+      color: #e7bd63;
+      font-size: 25px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .subtitle {
+      color: #9ba8bb;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .card {
+      background: #111f32;
+      border: 1px solid #26364b;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      color: #e7bd63;
+      font-size: 17px;
+      margin: 24px 0 13px;
+    }
+
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid #26364b;
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+    }
+
+    .setting-row strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .setting-row small {
+      color: #9ba8bb;
+      font-size: 12px;
+    }
+
+    select {
+      background: #08111f;
+      color: #e7bd63;
+      border: 1px solid #455773;
+      border-radius: 8px;
+      padding: 9px;
+      max-width: 125px;
+    }
+
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #d9ad58;
+    }
+
+    .button {
+      display: block;
+      width: 100%;
+      background: #d9ad58;
+      color: #101827;
+      padding: 15px;
+      border-radius: 12px;
+      text-align: center;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 20px;
+      border: none;
+    }
+
+    .message {
+      color: #e7bd63;
+      font-size: 13px;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .note {
+      color: #8290a3;
+      font-size: 11px;
+      line-height: 1.5;
+      text-align: center;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="top">
+      <div class="logo">ŞANSROTASI</div>
+      <div class="subtitle">Parametrlər</div>
+    </div>
+
+    <h3 class="section-title">🌐 Dil parametrləri</h3>
+
+    <div class="card">
+      <div class="setting-row">
+        <div>
+          <strong>İnterfeys dili</strong>
+          <small>İstifadə etmək istədiyin dil</small>
+        </div>
+
+        <select id="language">
+          <option value="az">Azərbaycan</option>
+          <option value="tr">Türkçe</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </div>
+
+    <h3 class="section-title">🔔 Bildirişlər</h3>
+
+    <div class="card">
+      <div class="setting-row">
+        <div>
+          <strong>Bonus bildirişləri</strong>
+          <small>Gündəlik bonus xatırlatmaları</small>
+        </div>
+        <input type="checkbox" id="bonusNotifications">
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Çəkiliş bildirişləri</strong>
+          <small>Yeni çəkilişlər barədə məlumat</small>
+        </div>
+        <input type="checkbox" id="drawNotifications">
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Yeniliklər</strong>
+          <small>Platformadakı yeniliklər</small>
+        </div>
+        <input type="checkbox" id="newsNotifications">
+      </div>
+    </div>
+
+    <h3 class="section-title">👤 Hesab</h3>
+
+    <div class="card">
+      <div class="setting-row">
+        <div>
+          <strong>İstifadəçi məlumatları</strong>
+          <small>Telegram profil məlumatların</small>
+        </div>
+        <span>Telegram</span>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Hesab təhlükəsizliyi</strong>
+          <small>Giriş və hesab qorunması</small>
+        </div>
+        <span>Aktiv</span>
+      </div>
+    </div>
+
+    <button class="button" onclick="saveSettings()">
+      Parametrləri yadda saxla
+    </button>
+
+    <div class="message" id="message"></div>
+
+    <a class="button" href="index.html">
+      Ana səhifəyə qayıt
+    </a>
+
+    <div class="note">
+      Parametrlər hazırda bu cihazın brauzerində saxlanılır.
+      Bildirişlərin göndərilməsi üçün ayrıca bot inteqrasiyası lazımdır.
+    </div>
+
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+
+    const ids = [
+      "language",
+      "bonusNotifications",
+      "drawNotifications",
+      "newsNotifications"
+    ];
+
+    function loadSettings() {
+      const saved = JSON.parse(
+        localStorage.getItem("sr_settings") || "{}"
+      );
+
+      document.getElementById("language").value =
+        saved.language || "az";
+
+      document.getElementById("bonusNotifications").checked =
+        saved.bonusNotifications ?? true;
+
+      document.getElementById("drawNotifications").checked =
+        saved.drawNotifications ?? true;
+
+      document.getElementById("newsNotifications").checked =
+        saved.newsNotifications ?? true;
+    }
+
+    function saveSettings() {
+      const settings = {
+        language: document.getElementById("language").value,
+        bonusNotifications:
+          document.getElementById("bonusNotifications").checked,
+        drawNotifications:
+          document.getElementById("drawNotifications").checked,
+        newsNotifications:
+          document.getElementById("newsNotifications").checked
+      };
+
+      localStorage.setItem(
+        "sr_settings",
+        JSON.stringify(settings)
+      );
+
+      document.getElementById("message").textContent =
+        "Parametrlər yadda saxlanıldı!";
+    }
+
+    loadSettings();
+  </script>
+</body>
+</html>
