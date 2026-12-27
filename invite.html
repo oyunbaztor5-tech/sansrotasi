@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ŞANSROTASI - Dostlarını dəvət et</title>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #08111f;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      padding: 22px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: auto;
+    }
+
+    .top {
+      text-align: center;
+      margin: 15px 0 28px;
+    }
+
+    .logo {
+      color: #e7bd63;
+      font-size: 25px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .subtitle {
+      color: #9ba8bb;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #172943, #102035);
+      border: 1px solid #b58b43;
+      border-radius: 18px;
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .gift {
+      font-size: 55px;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      color: #f2c66d;
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .description {
+      color: #c1cad7;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .section-title {
+      color: #e7bd63;
+      font-size: 17px;
+      margin: 25px 0 13px;
+    }
+
+    .link-box {
+      background: #111f32;
+      border: 1px solid #26364b;
+      border-radius: 13px;
+      padding: 15px;
+      overflow-wrap: anywhere;
+      color: #dce4ef;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .button {
+      display: block;
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 13px;
+      background: #d9ad58;
+      color: #101827;
+      font-size: 15px;
+      font-weight: bold;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .secondary {
+      background: #1a2b42;
+      color: #e7bd63;
+      border: 1px solid #b58b43;
+    }
+
+    .info {
+      background: #111f32;
+      border: 1px solid #26364b;
+      border-radius: 13px;
+      padding: 17px;
+      margin-top: 12px;
+    }
+
+    .info p {
+      color: #aeb9c9;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .notice {
+      color: #8290a3;
+      font-size: 11px;
+      line-height: 1.5;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .message {
+      color: #e7bd63;
+      text-align: center;
+      font-size: 13px;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="top">
+      <div class="logo">ŞANSROTASI</div>
+      <div class="subtitle">Dostlarını dəvət et</div>
+    </div>
+
+    <div class="hero">
+      <div class="gift">🎁</div>
+      <h2>Dostlarınla birlikdə qazan!</h2>
+      <p class="description">
+        ŞANSROTASI-nı dostlarınla paylaş.
+        Dəvət sisteminin mükafatları aktivləşdirildikdə
+        dəvətlərinə görə xal qazana biləcəksən.
+      </p>
+    </div>
+
+    <h3 class="section-title">Sənin dəvət linkin</h3>
+
+    <div class="link-box" id="inviteLink">
+      Link hazırlanır...
+    </div>
+
+    <button class="button" onclick="copyLink()">
+      📋 Dəvət linkini kopyala
+    </button>
+
+    <button class="button secondary" onclick="shareLink()">
+      📤 Dostlarınla paylaş
+    </button>
+
+    <div class="message" id="message"></div>
+
+    <h3 class="section-title">Dəvət qaydaları</h3>
+
+    <div class="info">
+      <p>
+        1. Dəvət linkini dostuna göndər.<br>
+        2. Dostun link vasitəsilə bota daxil olsun.<br>
+        3. Dəvət və mükafat sistemi aktivləşdirildikdən
+        sonra nəticələr burada göstəriləcək.
+      </p>
+    </div>
+
+    <div class="info">
+      <p>
+        <strong style="color:#e7bd63">Hazırkı vəziyyət:</strong><br>
+        Dəvət linki yaradılır, amma dəvətlərin
+        hesablanması və xal verilməsi üçün server
+        və bot inteqrasiyası hələ qurulmalıdır.
+      </p>
+    </div>
+
+    <a class="button secondary" href="index.html">
+      Ana səhifəyə qayıt
+    </a>
+
+    <div class="notice">
+      ŞANSROTASI dəvət sistemi hələ sınaq mərhələsindədir.
+    </div>
+
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+
+    const BOT_USERNAME = "SansRotasi_OfficialBot";
+
+    function createInviteLink() {
+      let user = tg.initDataUnsafe
+        ? tg.initDataUnsafe.user
+        : null;
+
+      if (!user || !user.id) {
+        return "Telegram daxilində açdıqda şəxsi linkin görünəcək.";
+      }
+
+      return "https://t.me/" + BOT_USERNAME +
+        "?start=ref_" + user.id;
+    }
+
+    const inviteLink = createInviteLink();
+
+    document.getElementById("inviteLink").textContent =
+      inviteLink;
+
+    async function copyLink() {
+      if (!inviteLink.startsWith("https://")) {
+        showMessage("Şəxsi link üçün Telegram daxilində aç.");
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(inviteLink);
+        showMessage("Dəvət linki kopyalandı!");
+      } catch (error) {
+        showMessage("Linki kopyalamaq mümkün olmadı.");
+      }
+    }
+
+    function shareLink() {
+      if (!inviteLink.startsWith("https://")) {
+        showMessage("Əvvəl Telegram daxilində aç.");
+        return;
+      }
+
+      const shareUrl =
+        "https://t.me/share/url?url=" +
+        encodeURIComponent(inviteLink) +
+        "&text=" +
+        encodeURIComponent("ŞANSROTASI-ya qoşul!");
+
+      if (tg.openTelegramLink) {
+        tg.openTelegramLink(shareUrl);
+      } else {
+        window.open(shareUrl, "_blank");
+      }
+    }
+
+    function showMessage(text) {
+      document.getElementById("message").textContent = text;
+    }
+  </script>
+</body>
+</html>
