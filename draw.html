@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ŞANSROTASI - Şanslı çəkiliş</title>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #08111f;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      padding: 22px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: auto;
+    }
+
+    .top {
+      text-align: center;
+      margin: 15px 0 28px;
+    }
+
+    .logo {
+      color: #e7bd63;
+      font-size: 25px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .subtitle {
+      color: #9ba8bb;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #172943, #102035);
+      border: 1px solid #b58b43;
+      border-radius: 18px;
+      padding: 25px 20px;
+      text-align: center;
+    }
+
+    .icon {
+      font-size: 55px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      color: #f2c66d;
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .description {
+      color: #c1cad7;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .section-title {
+      color: #e7bd63;
+      font-size: 17px;
+      margin: 25px 0 13px;
+    }
+
+    .card {
+      background: #111f32;
+      border: 1px solid #26364b;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 13px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 9px;
+    }
+
+    .card p {
+      color: #aeb9c9;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .status {
+      display: inline-block;
+      color: #e7bd63;
+      background: #26334a;
+      padding: 7px 11px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    .button {
+      display: block;
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 20px;
+      background: #d9ad58;
+      color: #101827;
+      font-size: 15px;
+      font-weight: bold;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .secondary {
+      background: #1a2b42;
+      color: #e7bd63;
+      border: 1px solid #b58b43;
+    }
+
+    .notice {
+      color: #8290a3;
+      font-size: 11px;
+      line-height: 1.5;
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="top">
+      <div class="logo">ŞANSROTASI</div>
+      <div class="subtitle">Şanslı çəkilişlər</div>
+    </div>
+
+    <div class="hero">
+      <div class="icon">🎯</div>
+      <h2>Şansını sınamağa hazırsan?</h2>
+      <p class="description">
+        ŞANSROTASI çəkilişlərində iştirak et,
+        elanları izlə və qaliblərdən biri ol!
+      </p>
+    </div>
+
+    <h3 class="section-title">Aktiv çəkilişlər</h3>
+
+    <div class="card">
+      <h3>🎁 İlk böyük çəkiliş</h3>
+      <p>
+        İlk çəkilişin mükafatı və iştirak şərtləri
+        admin tərəfindən müəyyən ediləcək.
+      </p>
+      <div class="status">Hazırlanır</div>
+    </div>
+
+    <div class="card">
+      <h3>🏆 Həftəlik çəkiliş</h3>
+      <p>
+        Həftəlik çəkilişlər və iştirak qaydaları
+        yaxın zamanda elan ediləcək.
+      </p>
+      <div class="status">Hazırlanır</div>
+    </div>
+
+    <h3 class="section-title">Son qaliblər</h3>
+
+    <div class="card">
+      <p>
+        Hələ qalib elan edilməyib.
+        İlk çəkilişdən sonra nəticələr burada göstəriləcək.
+      </p>
+    </div>
+
+    <a class="button secondary" href="points.html">
+      Xal balansıma bax
+    </a>
+
+    <a class="button secondary" href="index.html">
+      Ana səhifəyə qayıt
+    </a>
+
+    <div class="notice">
+      Qeyd: Bu səhifə hazırda nümayiş üçündür.
+      Real çəkiliş, bilet və qalib seçimi sistemi
+      server və admin paneli ilə qurulmalıdır.
+      İştirak qaydaları və tətbiq olunan qanunvericilik
+      əvvəlcədən müəyyən edilməlidir.
+    </div>
+
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+  </script>
+</body>
+</html>
