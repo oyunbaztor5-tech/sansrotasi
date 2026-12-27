@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>Profilim | ŞANSROTASI</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:#0b1020;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding-bottom:30px;
+}
+
+header{
+ background:#111a30;
+ padding:22px 18px;
+ border-bottom:1px solid #293650;
+}
+
+.logo{
+ color:#f5c451;
+ font-size:24px;
+ font-weight:900;
+}
+
+.subtitle{
+ color:#9eacc4;
+ font-size:12px;
+ margin-top:5px;
+}
+
+main{
+ max-width:600px;
+ margin:auto;
+ padding:18px;
+}
+
+.back{
+ display:inline-block;
+ color:#f5c451;
+ text-decoration:none;
+ margin-bottom:20px;
+ font-size:14px;
+}
+
+.card{
+ background:#151f35;
+ border:1px solid #293650;
+ border-radius:17px;
+ padding:20px;
+ margin-bottom:16px;
+}
+
+.profile-top{
+ text-align:center;
+ padding:25px 15px;
+}
+
+.avatar{
+ width:95px;
+ height:95px;
+ border-radius:50%;
+ border:3px solid #f5c451;
+ object-fit:cover;
+ background:#293650;
+ margin-bottom:15px;
+}
+
+.name{
+ font-size:22px;
+ font-weight:bold;
+ margin-bottom:7px;
+}
+
+.username{
+ color:#9eacc4;
+ font-size:13px;
+}
+
+.badge{
+ display:inline-block;
+ background:#293650;
+ color:#f5c451;
+ padding:7px 13px;
+ border-radius:20px;
+ font-size:11px;
+ margin-top:12px;
+}
+
+h3{
+ font-size:17px;
+ margin-bottom:15px;
+}
+
+.info{
+ padding:14px 0;
+ border-bottom:1px solid #293650;
+}
+
+.info:last-child{
+ border-bottom:none;
+}
+
+.label{
+ color:#9eacc4;
+ font-size:12px;
+ margin-bottom:7px;
+}
+
+.value{
+ font-size:14px;
+ font-weight:bold;
+ overflow-wrap:anywhere;
+}
+
+.balance{
+ color:#f5c451;
+ font-size:27px;
+ font-weight:bold;
+}
+
+.note{
+ color:#9eacc4;
+ font-size:11px;
+ line-height:1.6;
+ margin-top:15px;
+}
+
+.button{
+ display:block;
+ width:100%;
+ padding:14px;
+ background:#f5c451;
+ color:#171717;
+ text-align:center;
+ text-decoration:none;
+ border-radius:12px;
+ font-weight:bold;
+ margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">✦ ŞANSROTASI</div>
+ <div class="subtitle">İstifadəçi kabineti</div>
+</header>
+
+<main>
+
+<a href="index.html" class="back">← Ana səhifəyə qayıt</a>
+
+<div class="card profile-top">
+
+ <img id="avatar" class="avatar"
+ src="https://placehold.co/200x200/293650/ffffff?text=SR"
+ alt="Profil şəkli">
+
+ <div class="name" id="fullName">
+  İstifadəçi
+ </div>
+
+ <div class="username" id="username">
+  Telegram hesabı
+ </div>
+
+ <div class="badge">
+  ✦ ŞANSROTASI ÜZVÜ
+ </div>
+
+</div>
+
+<div class="card">
+
+ <h3>👤 Şəxsi məlumatlar</h3>
+
+ <div class="info">
+  <div class="label">Telegram User ID</div>
+  <div class="value" id="userId">-</div>
+ </div>
+
+ <div class="info">
+  <div class="label">Ad</div>
+  <div class="value" id="firstName">-</div>
+ </div>
+
+ <div class="info">
+  <div class="label">Soyad</div>
+  <div class="value" id="lastName">-</div>
+ </div>
+
+ <div class="info">
+  <div class="label">İstifadəçi adı</div>
+  <div class="value" id="telegramUsername">-</div>
+ </div>
+
+ <div class="info">
+  <div class="label">İlk açılış tarixi</div>
+  <div class="value" id="registerDate">-</div>
+ </div>
+
+</div>
+
+<div class="card">
+
+ <h3>⭐ Xal balansım</h3>
+
+ <div class="balance">
+  <span id="balance">0</span> xal
+ </div>
+
+ <p class="note">
+  Bu balans hazırda demo rejimində cihazında saxlanılır.
+  Real hesab balansı server sistemi ilə təmin ediləcək.
+ </p>
+
+</div>
+
+<a href="index.html" class="button">
+ Ana səhifəyə qayıt
+</a>
+
+</main>
+
+<script>
+
+const tg = window.Telegram?.WebApp;
+
+if(tg){
+ tg.ready();
+ tg.expand();
+}
+
+const user = tg?.initDataUnsafe?.user || null;
+
+function getDate(){
+
+ let date = localStorage.getItem("sr_first_open");
+
+ if(!date){
+
+  date = new Date().toLocaleDateString("az-AZ");
+
+  localStorage.setItem("sr_first_open",date);
+
+ }
+
+ return date;
+
+}
+
+function loadProfile(){
+
+ const balance = localStorage.getItem("sr_balance") || 0;
+
+ document.getElementById("balance").textContent = balance;
+
+ document.getElementById("registerDate").textContent = getDate();
+
+ if(user){
+
+  document.getElementById("fullName").textContent =
+   [user.first_name,user.last_name].filter(Boolean).join(" ") || "İstifadəçi";
+
+  document.getElementById("firstName").textContent =
+   user.first_name || "-";
+
+  document.getElementById("lastName").textContent =
+   user.last_name || "-";
+
+  document.getElementById("username").textContent =
+   user.username ? "@"+user.username : "Telegram istifadəçisi";
+
+  document.getElementById("telegramUsername").textContent =
+   user.username ? "@"+user.username : "Yoxdur";
+
+  document.getElementById("userId").textContent = user.id;
+
+  if(user.photo_url){
+
+   document.getElementById("avatar").src = user.photo_url;
+
+  }
+
+ }else{
+
+  document.getElementById("fullName").textContent = "Qonaq istifadəçi";
+  document.getElementById("firstName").textContent = "-";
+  document.getElementById("lastName").textContent = "-";
+  document.getElementById("username").textContent = "Telegram hesabı yoxdur";
+  document.getElementById("telegramUsername").textContent = "-";
+  document.getElementById("userId").textContent = "Telegram daxilində açın";
+
+ }
+
+}
+
+loadProfile();
+
+</script>
+
+</body>
+</html>
